@@ -1,0 +1,187 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\MARIA\Documents\Facultate\asip_for_dna_proccessing\ASIP-for-ADN-processing-
+valu
+!s100 ]lm@TR757]HN9k1hNPNUK1
+Ij^WkT3me1IWf9n@YfX;=W1
+V^Ql^KCgZ5GHcFlVf4b44;1
+Z1 w1797786306
+Z2 8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/alu.v
+Z3 FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/alu.v
+L0 1
+Z4 OV;L;6.5b;42
+r1
+!s85 0
+31
+!s101 -O0
+Z5 o-work work -O0
+valu_tb
+!s100 j8E?=][7OR6A>of?ozcO^1
+IA?<n=jgjF=aMe@:D>G4oJ1
+VL;=kgzZ7GJ2Reg7Z1GkmR2
+R1
+R2
+R3
+L0 100
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vcounter_4bit
+!s100 ^dh:>i3QE^fZ;i5gDVO>U0
+I5bGP54MEYTH8:NB5j`O=F2
+V=ST49fQ8bBB=9dKYHB?[13
+w1797786732
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/counter_4bit.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/counter_4bit.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vdff_reset
+!s100 CXXV:PShWk2^D[QdhmQlz2
+IaoBBFz>R`B^M`H1_l<CiV2
+V4>gVZKMjQoRgAc=;L=_IY3
+w1797786659
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/dff_reset.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/dff_reset.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vdivider
+!s100 V]Og[AY;Cg[kV]31B8^`H1
+I2:akDhM1BU<IL080ajOCG3
+Vg_42BMTbcMel34Zkh1VD@2
+w1797786773
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/divider.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/divider.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vfac
+!s100 HCTeE[T^;AbV@I]8m`<ll1
+IidCbzk?YdX`@SgX2f[g4d2
+VXo5dkd6<LICdLo3Qck<9j0
+Z6 w1797787571
+Z7 8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/rca.v
+Z8 FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/rca.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vfsm
+!s100 ;^DN_<2F]^D3:YcGSU<ZQ0
+Iz>mPUT3jjkcdlN`58WXTT1
+V1bC^bojGMXcKZ`RDhYP[f2
+w1797788656
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/control_unit_alu.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/control_unit_alu.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vmultiplier
+!s100 Ra>BEfeQ1_fekZ``QJSe:3
+IgnlmAdhHUmh?Tj;aQn]NP1
+VUo08_]gITA`D?WVnFgWLG2
+w1797788889
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/multiplier.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/multiplier.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vmux2_1
+!s100 M5mM;nf^[6H9Pca9KgYO`3
+Ic1l5iQ;jS2nk78z=`42^T3
+V@VWK[:d>bGJDG7N]6h63g0
+w1797787555
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/mux2_1.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/mux2_1.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vrca
+!s100 V^BGTX9NVC]`VZPLWLNaz1
+I@756>>P>Vf[Si=kBSCb]13
+VOfggU<_[I0b1[h=`:T>>l0
+R6
+R7
+R8
+L0 10
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vregister
+!s100 ;zi9ICzFYXGYXnOE0:8RB2
+IXJeIK^MT_HLlDV2FVzNj[0
+V5ch?POQILVUkQc2;5HI5Y3
+w1797787594
+8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/register.v
+FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/register.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vtop_alu_fsm
+!s100 0m5EdbDO3;J8i5B`KE6Xk1
+IDOekJ?7c;7Qa9HaGSf5[H2
+VBAo6aCQ93CT]a?jkjoY??0
+Z9 w1797788631
+Z10 8C:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/top_alu_fsm.v
+Z11 FC:/Users/MARIA/Documents/Facultate/asip_for_dna_proccessing/ASIP-for-ADN-processing-/top_alu_fsm.v
+L0 1
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
+vtop_alu_fsm_tb
+!s100 eBF7YiPJmYGiOki3^TPBO1
+Io>KBG[45il56`co5@YlSX0
+VXSeUZhR9cEig:KSi0T1I42
+R9
+R10
+R11
+L0 61
+R4
+r1
+!s85 0
+31
+!s101 -O0
+R5
