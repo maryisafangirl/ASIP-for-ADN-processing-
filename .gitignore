@@ -1,0 +1,22 @@
+# Generated build files
+/build/
+
+# ModelSim / QuestaSim
+/work/
+vsim.wlf
+*.wlf
+transcript
+
+# Simulation outputs
+*.vcd
+*.fst
+*.vvp
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor files
+.vscode/
+*.swp
+*~
