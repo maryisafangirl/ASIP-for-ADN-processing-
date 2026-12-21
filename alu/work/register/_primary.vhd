@@ -2,7 +2,7 @@ library verilog;
 use verilog.vl_types.all;
 entity \register\ is
     generic(
-        w               : integer := 8
+        w               : integer := 16
     );
     port(
         clk             : in     vl_logic;

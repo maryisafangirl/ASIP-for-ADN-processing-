@@ -20,7 +20,7 @@ module fsm(
   reg [3:0]st; //starea curenta
   reg [3:0]st_next; //urmatoarea stare
   reg [1:0] op_latched; //pentru a memora operatia si a mentine semnalele active in starea de scriere
-  reg [3:0] wait_cnt; //contor pentru operatiile lungi
+  reg [4:0] wait_cnt; //contor pentru operatiile lungi
 
   always @(posedge clk or negedge rst) begin
         if (rst) 
@@ -34,7 +34,7 @@ module fsm(
       wait_cnt <= 0;
     else if (st == ST_DECODE) begin
           if (op_latched == 2'b10 || op_latched == 2'b11) 
-              wait_cnt <= 8; //setam asteptarea la 8 cicluri
+              wait_cnt <= 16; //setam asteptarea la 15 cicluri
           else 
               wait_cnt <= 0;
       end

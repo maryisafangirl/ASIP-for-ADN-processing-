@@ -1,4 +1,4 @@
-module register #(parameter w = 8) (
+module register #(parameter w = 16) (
     input clk, load, rst,
     input [w-1:0]d,
     output reg [w-1:0]q

@@ -2,7 +2,7 @@ library verilog;
 use verilog.vl_types.all;
 entity rca is
     generic(
-        w               : integer := 8
+        w               : integer := 16
     );
     port(
         a               : in     vl_logic_vector;
