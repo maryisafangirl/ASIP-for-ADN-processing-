@@ -29,22 +29,22 @@ module alu_tb;
       r = 0; fc = 0; fo = 0;
       case (f_op)
         1:      begin s = sx + sy; r = x + y; fc = ({1'b0, x} + {1'b0, y}) > 17'hFFFF; fo = (s > 32767) || (s < -32768); end
-        2, 15:  begin s = sx - sy; r = x - y; fc = (x < y); fo = (s > 32767) || (s < -32768); end
-        3:      begin r = x >> 1; fc = x[0]; end
-        4:      begin r = x << 1; fc = x[15]; end
-        5:      begin r = (x >> 1) | (x << 15); fc = x[0]; end
-        6:      begin r = (x << 1) | (x >> 15); fc = x[15]; end
-        7:      r = y;
-        8:      begin s = sx * sy; r = s; fc = (s > 32767) || (s < -32768); fo = fc; end
-        9:      r = x / y;
-        10:     r = x % y;
-        11, 16: r = x & y;
-        12:     r = x | y;
-        13:     r = x ^ y;
-        14:     r = ~x;
-        17:     begin r = x + 1; fc = (x == 16'hFFFF); fo = (x == 16'h7FFF); end
-        18:     begin r = x - 1; fc = (x == 16'h0000); fo = (x == 16'h8000); end
-        default: r = 0;
+        2, 3:   begin s = sx - sy; r = x - y; fc = (x < y); fo = (s > 32767) || (s < -32768); end
+        4:      begin r = x + 1; fc = (x == 16'hFFFF); fo = (x == 16'h7FFF); end
+        5:      begin r = x - 1; fc = (x == 16'h0000); fo = (x == 16'h8000); end
+        8, 12:  r = x & y;
+        9:      r = x | y;
+        10:     r = x ^ y;
+        11:     r = ~x;
+        13:     r = y;
+        16:     begin r = x >> 1; fc = x[0]; end
+        17:     begin r = x << 1; fc = x[15]; end
+        18:     begin r = (x >> 1) | (x << 15); fc = x[0]; end
+        19:     begin r = (x << 1) | (x >> 15); fc = x[15]; end
+        24:     begin s = sx * sy; r = s; fc = (s > 32767) || (s < -32768); fo = fc; end
+        25:     r = x / y;
+        26:     r = x % y;
+        default: r = x + y; //NOP: sumatorul calculeaza a + b, rezultatul nu e folosit
       endcase
       model = {fc, fo, r};
     end
@@ -54,10 +54,10 @@ module alu_tb;
   function [8*3-1:0] nume;
     input [4:0] f_op;
     case (f_op)
-      0: nume = "NOP"; 1: nume = "ADD"; 2: nume = "SUB"; 3: nume = "LSR"; 4: nume = "LSL";
-      5: nume = "RSR"; 6: nume = "RSL"; 7: nume = "MOV"; 8: nume = "MUL"; 9: nume = "DIV";
-      10: nume = "MOD"; 11: nume = "AND"; 12: nume = "OR "; 13: nume = "XOR"; 14: nume = "NOT";
-      15: nume = "CMP"; 16: nume = "TST"; 17: nume = "INC"; 18: nume = "DEC"; default: nume = "???";
+      0: nume = "NOP"; 1: nume = "ADD"; 2: nume = "SUB"; 3: nume = "CMP"; 4: nume = "INC"; 5: nume = "DEC";
+      8: nume = "AND"; 9: nume = "OR "; 10: nume = "XOR"; 11: nume = "NOT"; 12: nume = "TST"; 13: nume = "MOV";
+      16: nume = "LSR"; 17: nume = "LSL"; 18: nume = "RSR"; 19: nume = "RSL";
+      24: nume = "MUL"; 25: nume = "DIV"; 26: nume = "MOD"; default: nume = "???";
     endcase
   endfunction
 
@@ -92,7 +92,7 @@ module alu_tb;
       @(negedge clk);
       op = f_op; a = x; b = y;
       #1;
-      if (f_op == 8 || ((f_op == 9 || f_op == 10) && y != 0)) begin
+      if (f_op == 24 || ((f_op == 25 || f_op == 26) && y != 0)) begin
         //operatie lunga: ready trebuie sa fie 0 deja in ciclul de start
         if (ready !== 1'b0) begin
           erori = erori + 1;
@@ -106,7 +106,7 @@ module alu_tb;
         if (afiseaza) $display("     %s gata dupa %0d cicluri", nume(f_op), cicluri);
         compara(f_op, x, y, afiseaza);
       end
-      else if (f_op == 9 || f_op == 10) begin
+      else if (f_op == 25 || f_op == 26) begin
         //impartire la 0: eroare si ready imediat
         teste = teste + 1;
         if (div_zero_err !== 1'b1 || ready !== 1'b1) begin
@@ -121,7 +121,14 @@ module alu_tb;
     end
   endtask
 
-  integer i, k;
+  integer i, k, j;
+  reg [4:0] coduri [0:18];
+  initial begin
+    coduri[0]=0;  coduri[1]=1;  coduri[2]=2;  coduri[3]=3;  coduri[4]=4;  coduri[5]=5;
+    coduri[6]=8;  coduri[7]=9;  coduri[8]=10; coduri[9]=11; coduri[10]=12; coduri[11]=13;
+    coduri[12]=16; coduri[13]=17; coduri[14]=18; coduri[15]=19;
+    coduri[16]=24; coduri[17]=25; coduri[18]=26;
+  end
 
   initial begin
     $display("--Testing--");
@@ -133,33 +140,35 @@ module alu_tb;
     executa(1, 16'hFFFF, 16'h0001, 1);   //ADD transport, rezultat 0
     executa(2, 16'h0005, 16'h000A, 1);   //SUB negativ, imprumut
     executa(2, 16'h8000, 16'h0001, 1);   //SUB depasire cu semn
-    executa(3, 16'h8001, 16'h0000, 1);   //LSR
-    executa(4, 16'h8001, 16'h0000, 1);   //LSL
-    executa(5, 16'h8001, 16'h0000, 1);   //RSR
-    executa(6, 16'h8001, 16'h0000, 1);   //RSL
-    executa(7, 16'h1234, 16'hBEEF, 1);   //MOV
-    executa(8, 16'd300, 16'd7, 1);       //MUL
-    executa(8, -16'd5, 16'd3, 1);        //MUL negativ
-    executa(8, 16'd300, 16'd300, 1);     //MUL care nu incape pe 16 biti
-    executa(9, 16'd40000, 16'd7, 1);     //DIV
-    executa(10, 16'd40000, 16'd7, 1);    //MOD
-    executa(9, 16'd5, 16'd0, 1);         //DIV cu 0
-    executa(10, 16'd5, 16'd0, 1);        //MOD cu 0
-    executa(11, 16'hF0F0, 16'hFF00, 1);  //AND
-    executa(12, 16'hF0F0, 16'h0F00, 1);  //OR
-    executa(13, 16'hF0F0, 16'hFF00, 1);  //XOR
-    executa(14, 16'hF0F0, 16'h0000, 1);  //NOT
-    executa(15, 16'd42, 16'd42, 1);      //CMP egale -> Z
-    executa(16, 16'h00F0, 16'h0F00, 1);  //TST fara biti comuni -> Z
-    executa(17, 16'h7FFF, 16'h0000, 1);  //INC depasire
-    executa(17, 16'hFFFF, 16'h0000, 1);  //INC transport
-    executa(18, 16'h0000, 16'h0000, 1);  //DEC imprumut
-    executa(18, 16'h8000, 16'h0000, 1);  //DEC depasire
+    executa(3, 16'd42, 16'd42, 1);       //CMP egale -> Z
+    executa(4, 16'h7FFF, 16'h0000, 1);   //INC depasire
+    executa(4, 16'hFFFF, 16'h0000, 1);   //INC transport
+    executa(5, 16'h0000, 16'h0000, 1);   //DEC imprumut
+    executa(5, 16'h8000, 16'h0000, 1);   //DEC depasire
+    executa(8, 16'hF0F0, 16'hFF00, 1);   //AND
+    executa(9, 16'hF0F0, 16'h0F00, 1);   //OR
+    executa(10, 16'hF0F0, 16'hFF00, 1);  //XOR
+    executa(11, 16'hF0F0, 16'h0000, 1);  //NOT
+    executa(12, 16'h00F0, 16'h0F00, 1);  //TST fara biti comuni -> Z
+    executa(13, 16'h1234, 16'hBEEF, 1);  //MOV
+    executa(16, 16'h8001, 16'h0000, 1);  //LSR
+    executa(17, 16'h8001, 16'h0000, 1);  //LSL
+    executa(18, 16'h8001, 16'h0000, 1);  //RSR
+    executa(19, 16'h8001, 16'h0000, 1);  //RSL
+    executa(24, 16'd300, 16'd7, 1);      //MUL
+    executa(24, -16'd5, 16'd3, 1);       //MUL negativ
+    executa(24, 16'd300, 16'd300, 1);    //MUL care nu incape pe 16 biti
+    executa(25, 16'd40000, 16'd7, 1);    //DIV
+    executa(26, 16'd40000, 16'd7, 1);    //MOD
+    executa(25, 16'd5, 16'd0, 1);        //DIV cu 0
+    executa(26, 16'd5, 16'd0, 1);        //MOD cu 0
 
     $display("-- valori aleatoare --");
-    for (k = 1; k <= 18; k = k + 1)
-      for (i = 0; i < ((k >= 8 && k <= 10) ? 30 : 300); i = i + 1)
-        executa(k, $random, (k >= 9 && k <= 10) ? ($random | 1) : $random, 0);
+    for (k = 1; k < 19; k = k + 1) begin  //fara NOP: iesirea lui nu e folosita (AC.LD = FlagWrite = 0)
+      j = coduri[k];
+      for (i = 0; i < ((j >= 24) ? 30 : 300); i = i + 1)
+        executa(j, $random, (j >= 25) ? ($random | 1) : $random, 0);
+    end
 
     $display("--Done: %0d teste, %0d erori--", teste, erori);
     $stop;
