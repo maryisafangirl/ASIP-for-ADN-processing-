@@ -1,4 +1,4 @@
-module mux2_1 #(parameter w = 8) (
+module mux2_1 #(parameter w = 16) (
     input [w-1:0]i0, i1, //inputurile din care selectam unul
     input sel, //selectorul
     output [w-1:0]out //iesirea

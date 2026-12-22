@@ -1,8 +1,8 @@
 module alu(
     input clk, rst,
     input c_add, c_sub, c_mult, c_div, //selecteaza operatia
-    input [7:0] x, y,
-    output [15:0] rez,
+    input [15:0] x, y,
+    output [31:0] rez,
     output ready, //pt a vedea cand s-a terminat procesul
     output div_zero_err //in cazul in care se imparte cu 0
 );
@@ -37,22 +37,22 @@ module alu(
     assign ready = ~((busy_mult & act_mult) | (busy_div & act_div)); //e gata daca niciunul nu e ocupat
 
     //instantiere unitati de calcul
-    wire [7:0] add_sum;
+    wire [15:0] add_sum;
     wire add_cout;
 
-    //complementul de 2 pentru scadere (y xor c_sub)
+    //complementul de 2 pentru scadere (y xor c_sub)b
     //A - B = A + (~B) + 1
-    wire [7:0] y_inv = y ^ {8{act_sub}};
+    wire [15:0] y_inv = y ^ {16{act_sub}};
     
     //instantiere modul de adunare/scadere
-    rca #(.w(8)) add_inst(.a(x), 
+    rca #(.w(16)) add_inst(.a(x), 
                           .b(y_inv), 
                           .cin(c_sub), 
                           .sum(add_sum), 
                           .cout(add_cout));
 
     //instantiere modul de inmultire
-    wire [15:0] mult_prod;
+    wire [31:0] mult_prod;
     multiplier mult_inst(.a(x), 
                          .b(y), 
                          .clk(clk), 
@@ -62,32 +62,32 @@ module alu(
                          .rst(rst));
 
     //instantiere modul de impartire
-    wire [7:0] q, r;
+    wire [15:0] q, r;
     divider div_inst(.clk(clk), 
                      .start(start_div), 
-                     .dividend({8'b0, x}), 
+                     .dividend({16'b0, x}), 
                      .divisor(y), .quotient(q), 
                      .remainder(r), .flag_cnt(busy_div), 
                      .div_zero_err(div_zero_err), 
                      .rst(rst));
 
     //logica de selectie
-    wire [15:0] mux_add_sub_val = {8'b0, add_sum};
-    wire [15:0] mux_div_val = {r, q};
+    wire [31:0] mux_add_sub_val = {16'b0, add_sum};
+    wire [31:0] mux_div_val = {r, q};
     
-    wire [15:0] out_mux1;
-    wire [15:0] out_mux2;
+    wire [31:0] out_mux1;
+    wire [31:0] out_mux2;
 
     //mux-ul 1 alege intre add/sub si multiplier
     //daca c_mult e 1, alege produsul, altfel alege suma
-    mux2_1 #(.w(16)) m1(.i0(mux_add_sub_val), 
+    mux2_1 #(.w(32)) m1(.i0(mux_add_sub_val), 
                         .i1(mult_prod), 
                         .sel(act_mult), 
                         .out(out_mux1));
 
     //mux-ul 2 alege intre rezultatul anterior si divider
     //daca c_div e 1, alege catul/restul, altfel ramane selectia anterioara
-    mux2_1 #(.w(16)) m2(.i0(out_mux1), 
+    mux2_1 #(.w(32)) m2(.i0(out_mux1), 
                         .i1(mux_div_val), 
                         .sel(act_div), 
                         .out(out_mux2));
@@ -100,8 +100,8 @@ endmodule
 module alu_tb;
     reg clk, rst;
     reg c_add, c_sub, c_mult, c_div;
-    reg [7:0] x, y;
-    wire [15:0] rez;
+    reg [15:0] x, y;
+    wire [31:0] rez;
     wire ready;
     wire div_zero_err;
     
@@ -110,7 +110,7 @@ module alu_tb;
     always #5 clk = ~clk;
 
     //op: 0 = add, 1 = sub, 2 = mult, 3 = div
-    task execute_alu(input [1:0] op, input [7:0] val_x, input [7:0] val_y);
+    task execute_alu(input [1:0] op, input [15:0] val_x, input [15:0] val_y);
         begin
             @(negedge clk);
             x = val_x;
@@ -144,7 +144,7 @@ module alu_tb;
                         if (div_zero_err)
                           $display("ERROR: Division with 0 detected: %d / %d !", val_x, val_y);
                         else
-                          $display("%d / %d = %d remainder %d", val_x, val_y, rez[7:0], rez[15:8]);
+                          $display("%d / %d = %d remainder %d", val_x, val_y, rez[15:0], rez[31:16]);
                         end
                 default: $display("Operation not supported");
             endcase
@@ -176,7 +176,7 @@ module alu_tb;
         execute_alu(2'b01, 20, 7);  // Sub: 20 - 7
         execute_alu(2'b10, 6, 4);   // Mult: 6 * 4
         execute_alu(2'b11, 40, 6);  // Div: 40 / 6
-        execute_alu(2'b10, -8'd5, 8'd3); //Mult: -5 * 3
+        execute_alu(2'b10, -16'd5, 16'd3); //Mult: -5 * 3
         execute_alu(2'b11, 25, 0); //Div cu 0
         
         $display("--Done--");

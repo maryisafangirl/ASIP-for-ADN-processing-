@@ -7,7 +7,7 @@ module fac(
   assign cout=((a&b)|(b&cin)|(a&cin));
 endmodule
 
-module rca#(parameter w=8)( //modul parametrizabil
+module rca#(parameter w=16)( //modul parametrizabil
   input [w-1:0]a, //a si b sunt termenii sumei
   input [w-1:0]b,
   input cin, //carry in (transportul de intrare)

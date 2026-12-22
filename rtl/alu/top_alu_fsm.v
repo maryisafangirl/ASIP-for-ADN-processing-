@@ -2,8 +2,8 @@ module top_alu_fsm(
   input clk, rst, //semnale de tact si reset
   input b, e, load, //begin -> operatia poate incepe; end -> operatia s-a terminat cu succes; load -> se incarca urmatorul set de intrari
   input [1:0] op_code, //codul care va fi decodat pentru a indica operatia dorita
-  input [7:0] x, y,  //operanzii
-  output [15:0] rez, //rezultatul
+  input [15:0] x, y,  //operanzii
+  output [31:0] rez, //rezultatul
   output div_zero_err //semnaleaza daca incearca sa se imparta la 0
 );
 
@@ -11,12 +11,13 @@ module top_alu_fsm(
   wire c_add, c_sub, c_mult, c_div;
   wire write_enable;
   
-  wire [15:0] alu_rez_intern; //fir temporar pentru ce calculeaza ALU
+  wire [31:0] alu_rez_intern; //fir temporar pentru ce calculeaza ALU
+  wire alu_ready;
   
   //registrii pentru x si y
-  wire [7:0] x_reg, y_reg;
-  register #(.w(8)) rx(.clk(clk), .load(load), .rst(rst), .d(x), .q(x_reg));
-  register #(.w(8)) ry(.clk(clk), .load(load), .rst(rst), .d(y), .q(y_reg));
+  wire [15:0] x_reg, y_reg;
+  register #(.w(16)) rx(.clk(clk), .load(load), .rst(rst), .d(x), .q(x_reg));
+  register #(.w(16)) ry(.clk(clk), .load(load), .rst(rst), .d(y), .q(y_reg));
 
   //instanta FSM
   fsm control_unit(
@@ -44,11 +45,11 @@ module top_alu_fsm(
     .x(x_reg),
     .y(y_reg),
     .rez(alu_rez_intern),
-    .ready(),
+    .ready(alu_ready),
     .div_zero_err(div_zero_err)
   );
   
-  register #(.w(16)) reg_iesire(
+  register #(.w(32)) reg_iesire(
     .clk(clk),
     .load(write_enable),
     .rst(rst),
@@ -61,12 +62,12 @@ endmodule
 module top_alu_fsm_tb;
 
   reg clk, rst;
-  reg b, e, load;
+  reg b, e, load, alu_ready;
   reg [1:0] op_code;
-  reg [7:0] x, y;
+  reg [15:0] x, y;
   
   wire div_zero_err;
-  wire [15:0] rez;
+  wire [31:0] rez;
 
   top_alu_fsm dut(
     .clk(clk),
@@ -85,7 +86,7 @@ module top_alu_fsm_tb;
 
   task run_operation;
     input [1:0] op;
-    input [7:0] a, b_in;
+    input [15:0] a, b_in;
     begin
       //incarcam datele la negedge
       @(negedge clk);
@@ -97,6 +98,8 @@ module top_alu_fsm_tb;
       @(negedge clk);
       load = 0;
 
+      wait(dut.alu_ready == 1);
+      
       //dam impulsul sa porneasca pe negedge
       @(negedge clk);
       b = 1;
@@ -122,11 +125,11 @@ module top_alu_fsm_tb;
           if (div_zero_err)
              $display("DIV: %0d / %0d = ERROR, division by zero", a, b_in);
           else
-             $display("DIV: %0d / %0d = q=%0d r=%0d", a, b_in, rez[7:0], rez[15:8]);
+             $display("DIV: %0d / %0d = q=%0d r=%0d", a, b_in, rez[15:0], rez[31:16]);
       endcase
       
       @(negedge clk);
-      e = 1;
+      e = 1; 
       @(negedge clk);
       e = 0;
       
