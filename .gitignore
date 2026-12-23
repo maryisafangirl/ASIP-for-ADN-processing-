@@ -20,3 +20,7 @@ __pycache__/
 .vscode/
 *.swp
 *~
+
+# ModelSim temp files and crash logs
+wlft*
+*.vstf
