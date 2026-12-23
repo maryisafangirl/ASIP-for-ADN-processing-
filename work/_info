@@ -1,0 +1,243 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\teocr\Desktop\ASIP-for-ADN-processing-
+vasip_non_sw_unit
+!s100 [zOcfb[cYfbKb]e9EF?Hg3
+I<Cjh?96V``o^3f=>d:L[E3
+V2D=X4kgMPo>c^f3FQDDef3
+w1798032792
+8asip/asip_non_sw_unit.v
+Fasip/asip_non_sw_unit.v
+L0 4
+Z1 OV;L;6.5b;42
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vasip_non_sw_unit_tb
+!s100 9Wc<6ISMHCc]13FGQ<=>=3
+IGE3VPQheUg2@=2LITXYI91
+Vz==UJ<;:AmPnlm6<><GZX0
+w1798033481
+8asip/asip_non_sw_unit_tb.v
+Fasip/asip_non_sw_unit_tb.v
+L0 4
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vbase_cmp
+!s100 `Q>8O;VhZkF01F<hcb78c3
+IT_?U<;1W3ebZ_VkWCJ`B]3
+V4UWh^0jVP_Rh[;M1_Id052
+w1798032626
+8asip/base_cmp.v
+Fasip/base_cmp.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vfac
+!s100 HCTeE[T^;AbV@I]8m`<ll1
+I7eDf>IUB@h3U??_ZPDUc_3
+VXo5dkd6<LICdLo3Qck<9j0
+Z2 w1798032139
+Z3 8alu/rca.v
+Z4 Falu/rca.v
+L0 1
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vfunnel_shifter
+!s100 YC5A45iGM16@^RoF0iL^P3
+Ic;1U=>A;H@gmjzZEe=oJ^1
+ViziGo3MGcjdAD^_oC_`Yg1
+w1798032749
+8asip/funnel_shifter.v
+Fasip/funnel_shifter.v
+L0 3
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vgc_detect
+!s100 iVzP3MmNZ][_mcG5T^Y8D2
+ImUhHM2;kFz@fGjMzH2a1i0
+V=?;:jh?;S<IzGFX7eE3F@0
+w1798032660
+8asip/gc_detect.v
+Fasip/gc_detect.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vlogic_n
+!s100 k3=NE:fZLeASM_mgdg[m63
+I@f`E7KjP_OJ6B<d4kafHI2
+V3W^Vk6b4e7m8dTCIzEHXk1
+w1798032420
+8asip/logic_n.v
+Fasip/logic_n.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vmux2_1
+!s100 ARb7khnm75I[]Qa3RG6md2
+IZFj=lHbjG=2UQm1zR6TAW1
+V5JoCHkY]hYh[Ke@a@3M4N2
+R2
+8alu/mux2_1.v
+Falu/mux2_1.v
+L0 1
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vmux4_1
+!s100 TozJ5bhFDgCLZ28[djPhz2
+If[dBXSnbSaYZ:5`lkT6Cl3
+VX[Km?1MiI]VS8BggN;6MT2
+w1798032537
+8asip/mux4_1.v
+Fasip/mux4_1.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vnot_n
+!s100 ^0c4XhffEYcnEHC>LG3``0
+IUjI14Vm6gIaKKjAi?FWiE2
+V_T2fac@1FQ`LTVU`[MOi^2
+w1798032390
+8asip/not_n.v
+Fasip/not_n.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vpair_reduce
+!s100 oglkLi3`IW0Y_@TUQ?^j=0
+Ie>G:DncjVB96mUPDei1UJ3
+VfjNHETM670nP?QERNo<G>1
+w1798033161
+8asip/pair_reduce.v
+Fasip/pair_reduce.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vpopcount
+!s100 8mA7ZllzC`kL4zD_0ZVZZ0
+I4BXCY@5W6;I46JGAf2F[B1
+V?Rl=_EBcU0IGeIR0?[FN53
+w1798032719
+8asip/popcount.v
+Fasip/popcount.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vrca
+!s100 aG1T;bfLQB:;a?QRzIGMS2
+Ib04ETVcMIX0PAT6=Cfj1z3
+VH1jKl<oHjMR23obl2Ugo:3
+R2
+R3
+R4
+L0 10
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vregister
+!s100 gKV9B>oY3N[dM_MI;[_o?1
+I;;BTk_@]g@dTHNgddP7UP1
+VmRUA>ICdh8IEZ9J_PD<;B2
+R2
+8alu/register.v
+Falu/register.v
+L0 1
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vrevc
+!s100 PLG?Nn@X3j9;3oDQlV5Sl0
+I2eiYCbQ8Qo_XYU6>U6_d50
+V1Kc@X95^jj2PaPiFYQi=52
+w1798032686
+8asip/revc.v
+Fasip/revc.v
+L0 2
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vthermo_mask
+!s100 38lAoPY=NDS9=[ZA_7:zg2
+I2VE8QMM6aJgEK^P9VR1FC0
+V4zhVA4CWOSYWOg?GgQYCk1
+w1798032597
+8asip/thermo_mask.v
+Fasip/thermo_mask.v
+L0 3
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
+vzero_det
+!s100 PLfAWaaOTBhVb3I<LkJ[V3
+Il4BfGe^n[?D67^CLazTg?0
+Vb4oTGVBWR^jTZ`8UhM<Yi1
+w1798032506
+8asip/zero_det.v
+Fasip/zero_det.v
+L0 3
+R1
+r1
+!s85 0
+31
+!s101 -O0
+o-O0
