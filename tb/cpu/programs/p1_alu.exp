@@ -1,0 +1,23 @@
+// rezultatele asteptate pentru p1_alu.asm (adresa, valoare)
+@120 0070
+@121 0064
+@122 000C
+@123 000F
+@124 0003
+@125 FFFC
+@126 7FFE
+@127 FFFC
+@128 FFF9
+@129 FFFC
+@12A FFFB
+@12B FFF6
+@12C 0000
+@12D 0054
+@12E 0010
+@12F 0001
+@130 012C
+@131 0019
+@132 0004
+@133 FFF9
+@134 00C0
+@135 FFDC

@@ -1,0 +1,14 @@
+// generat din tb/cpu/programs/programul_meu.asm de scripts/asm.py
+@000 8100
+@001 8301
+@002 3400
+@003 0E00
+@004 9C06
+@005 9407
+@006 3600
+@007 F400
+@008 9102
+@009 FC00
+@100 0011
+@101 002A
+@102 0000

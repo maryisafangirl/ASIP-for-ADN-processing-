@@ -1,0 +1,20 @@
+// rezultatele asteptate pentru p6_vectori.asm
+// w = v inversat
+@108 0009
+@109 0000
+@10A FFEC
+@10B 0028
+@10C 0007
+@10D 000C
+@10E FFFD
+@10F 0005
+// suma = 50, max = 40, idx = 8
+@110 0032
+@111 0028
+@112 0008
+// adresa efectiva peste 511
+@130 0077
+@201 0077
+// v nu s-a schimbat
+@100 0005
+@107 0009
