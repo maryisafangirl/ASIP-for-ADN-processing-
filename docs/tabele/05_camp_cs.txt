@@ -1,0 +1,19 @@
+Campul CS (urmatoarea adresa)
+=============================
+
++-----------------+-------------------------+--------------+--------------------------------------+
+| CS              | Conditie                | Campul comun | Urmatoarea adresa                    |
++=================+=========================+==============+======================================+
+| 0000            | nu testeaza             | CF           | CAR + 1                              |
+| 0001            | DISPATCH                | CF           | ROM-ul de mapare (dupa opcode)       |
+| 0010            | sfarsit de instructiune | CF           | 0 (FETCH)                            |
+| 0011            | HALT                    | CF           | CAR (ramane pe loc)                  |
+| 1000            | mereu                   | BA           | BA                                   |
+| 1001            | !READY                  | BA           | BA daca ready = 0, altfel CAR + 1    |
+| 1010            | DIV0                    | BA           | BA daca div_zero = 1, altfel CAR + 1 |
+| 1011            | Z                       | BA           | BA daca Z = 1, altfel CAR + 1        |
+| 1100            | N                       | BA           | BA daca N = 1, altfel CAR + 1        |
+| 1101            | C                       | BA           | BA daca C = 1, altfel CAR + 1        |
+| 1110            | O                       | BA           | BA daca O = 1, altfel CAR + 1        |
+| 0100-0111, 1111 | rezervat                |              |                                      |
++-----------------+-------------------------+--------------+--------------------------------------+

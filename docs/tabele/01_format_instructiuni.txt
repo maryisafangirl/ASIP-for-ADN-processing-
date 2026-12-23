@@ -1,0 +1,13 @@
+Formatul instructiunilor (16 biti)
+==================================
+
++--------------------+-----------------+------------------------------+--------------+
+| Tip                | 15..10          | 9                            | 8..0         |
++====================+=================+==============================+==============+
+| ALU, memorie, ASIP | opcode (6 biti) | r (0 = X, 1 = Y)             | imm (9 biti) |
+| Salturi            | opcode (6 biti) | adresa (10 biti, bitii 9..0) |              |
++--------------------+-----------------+------------------------------+--------------+
+
+imm la ALU: extins cu semn, -256 .. 255
+imm la LOAD / STORE: adresa 0 .. 511
+imm la LOADX / STOREX: adresa de baza, adresa efectiva = imm + X (0 .. 1023)

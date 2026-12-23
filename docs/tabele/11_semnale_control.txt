@@ -1,0 +1,27 @@
+Semnalele de control (control_unit -> datapath)
+===============================================
+
++----------------+-------+---------------------------------------+
+| Semnal         | Biti  | Ce face                               |
++================+=======+=======================================+
+| ar_ld          | 1     | incarca AR                            |
+| ar_sel         | 2     | sursa AR: 0 PC, 1 imm, 2 SP           |
+| idx            | 1     | adresa = imm + X                      |
+| dr_ld          | 1     | incarca DR                            |
+| dr_sel         | 3     | sursa DR: 0 X, 1 Y, 2 AC, 3 PC, 4 MEM |
+| mem_wr         | 1     | scrie DR in MEM[AR]                   |
+| alu_en         | 1     | 0 = op NOP, 1 = op din IR             |
+| b_sel          | 2     | operandul B: 0 X, 1 Y, 2 imm          |
+| ir_ld          | 1     | incarca IR                            |
+| x_ld, y_ld     | 1 + 1 | incarca X / Y                         |
+| input_sel      | 1     | intrarea X / Y: 0 DR, 1 AC            |
+| ac_ld          | 1     | incarca AC                            |
+| res_sel        | 1     | rezultat: 0 ALU, 1 ASIP               |
+| flag_wr        | 1     | scrie ZNCO                            |
+| pc_inr         | 1     | PC + 1                                |
+| pc_ld          | 1     | PC <- salt                            |
+| pc_sel         | 1     | salt: 0 adresa din IR, 1 DR           |
+| sp_inc, sp_dec | 1 + 1 | SP + 1 / SP - 1                       |
++----------------+-------+---------------------------------------+
+
+Inapoi spre control_unit: opcode (DR[15:10]), r (IR[9]), ready, div_zero, Z N C O

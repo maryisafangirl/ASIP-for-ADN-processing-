@@ -1,0 +1,35 @@
+Campurile CF (doar cand CS[3] = 0)
+==================================
+
++------+-----+-------------------------+------------------------------+
+| Camp | Cod | Efect                   | Semnale                      |
++======+=====+=========================+==============================+
+| AR   | 00  | -                       |                              |
+| AR   | 01  | AR <- PC                | AR.LD, ARSel = 0             |
+| AR   | 10  | AR <- IMM (+X daca IDX) | AR.LD, ARSel = 1             |
+| AR   | 11  | AR <- SP                | AR.LD, ARSel = 2             |
+| DR   | 000 | -                       |                              |
+| DR   | 001 | DR <- X                 | DR.LD, DRSel = 0             |
+| DR   | 010 | DR <- Y                 | DR.LD, DRSel = 1             |
+| DR   | 011 | DR <- AC                | DR.LD, DRSel = 2             |
+| DR   | 100 | DR <- PC                | DR.LD, DRSel = 3             |
+| DR   | 101 | DR <- MEM[AR]           | DR.LD, DRSel = 4             |
+| DR   | 110 | MEM[AR] <- DR           | MEM.WR                       |
+| DR   | 111 | DR <- R                 | DR.LD, DRSel = 0 / 1         |
+| DEST | 000 | -                       |                              |
+| DEST | 001 | IR <- DR                | IR.LD                        |
+| DEST | 010 | R <- DR                 | X.LD / Y.LD, inputSel = 0    |
+| DEST | 011 | R <- AC                 | X.LD / Y.LD, inputSel = 1    |
+| DEST | 100 | AC <- ALU, flag-uri     | AC.LD, ResSel = 0, FlagWrite |
+| DEST | 101 | doar flag-uri           | FlagWrite                    |
+| DEST | 110 | AC <- ASIP, flag-uri    | AC.LD, ResSel = 1, FlagWrite |
+| DEST | 111 | rezervat                |                              |
+| PC   | 00  | -                       |                              |
+| PC   | 01  | PC <- PC + 1            | PC.INR                       |
+| PC   | 10  | PC <- adresa din IR     | PC.LD, PCSel = 0             |
+| PC   | 11  | PC <- DR (RET)          | PC.LD, PCSel = 1             |
+| SP   | 00  | -                       |                              |
+| SP   | 01  | SP <- SP + 1            |                              |
+| SP   | 10  | SP <- SP - 1            |                              |
+| SP   | 11  | rezervat                |                              |
++------+-----+-------------------------+------------------------------+

@@ -1,0 +1,73 @@
+ROM-ul de mapare: opcode -> adresa u-rutinei (64 x 6)
+=====================================================
+
++--------+--------------+--------+----------------------------------------+
+| Opcode | Instructiune | Adresa | Rutina                                 |
++========+==============+========+========================================+
+| 0x00   | NOP          | 0      | FETCH                                  |
+| 0x01   | ADD          | 8      | ALU                                    |
+| 0x02   | SUB          | 8      | ALU                                    |
+| 0x03   | CMP          | 9      | ALUF                                   |
+| 0x04   | INC          | 8      | ALU                                    |
+| 0x05   | DEC          | 8      | ALU                                    |
+| 0x06   | (nefolosit)  | 13     | ERR                                    |
+| 0x07   | (nefolosit)  | 13     | ERR                                    |
+| 0x08   | AND          | 8      | ALU                                    |
+| 0x09   | OR           | 8      | ALU                                    |
+| 0x0A   | XOR          | 8      | ALU                                    |
+| 0x0B   | NOT          | 8      | ALU                                    |
+| 0x0C   | TST          | 9      | ALUF                                   |
+| 0x0D   | MOV          | 8      | ALU                                    |
+| 0x0E   | (nefolosit)  | 13     | ERR                                    |
+| 0x0F   | (nefolosit)  | 13     | ERR                                    |
+| 0x10   | LSR          | 8      | ALU                                    |
+| 0x11   | LSL          | 8      | ALU                                    |
+| 0x12   | RSR          | 8      | ALU                                    |
+| 0x13   | RSL          | 8      | ALU                                    |
+| 0x14   | (nefolosit)  | 13     | ERR                                    |
+| 0x15   | (nefolosit)  | 13     | ERR                                    |
+| 0x16   | (nefolosit)  | 13     | ERR                                    |
+| 0x17   | (nefolosit)  | 13     | ERR                                    |
+| 0x18   | MUL          | 10     | LUNG                                   |
+| 0x19   | DIV          | 10     | LUNG                                   |
+| 0x1A   | MOD          | 10     | LUNG                                   |
+| 0x1B   | (nefolosit)  | 13     | ERR                                    |
+| 0x1C   | (nefolosit)  | 13     | ERR                                    |
+| 0x1D   | (nefolosit)  | 13     | ERR                                    |
+| 0x1E   | LOADX        | 36     | LOADX                                  |
+| 0x1F   | STOREX       | 39     | STOREX                                 |
+| 0x20   | LOAD         | 3      | LOAD                                   |
+| 0x21   | ADDI         | 15     | ALUI                                   |
+| 0x22   | SUBI         | 15     | ALUI                                   |
+| 0x23   | CMPI         | 16     | ALUFI                                  |
+| 0x24   | STORE        | 6      | STORE                                  |
+| 0x25   | BRA          | 20     | BRA                                    |
+| 0x26   | BRZ          | 21     | BRZ                                    |
+| 0x27   | BRN          | 23     | BRN                                    |
+| 0x28   | ANDI         | 15     | ALUI                                   |
+| 0x29   | ORI          | 15     | ALUI                                   |
+| 0x2A   | XORI         | 15     | ALUI                                   |
+| 0x2B   | BRC          | 25     | BRC                                    |
+| 0x2C   | TSTI         | 16     | ALUFI                                  |
+| 0x2D   | MOVI         | 15     | ALUI                                   |
+| 0x2E   | BRO          | 27     | BRO                                    |
+| 0x2F   | JMP          | 29     | JMP                                    |
+| 0x30   | RET          | 31     | RET                                    |
+| 0x31   | HAMD         | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x32   | BMATCH       | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x33   | WIN          | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x34   | REVC         | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x35   | GCCNT        | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x36   | POPCNT       | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x37   | SWALL        | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x38   | MULI         | 17     | LUNGI                                  |
+| 0x39   | DIVI         | 17     | LUNGI                                  |
+| 0x3A   | MODI         | 17     | LUNGI                                  |
+| 0x3B   | RDMAX        | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x3C   | SETSC        | 13     | ERR  (ASIP, microrutina in etapa ASIP) |
+| 0x3D   | MOVR         | 35     | MOVR                                   |
+| 0x3E   | (nefolosit)  | 13     | ERR                                    |
+| 0x3F   | HLT          | 14     | HLT                                    |
++--------+--------------+--------+----------------------------------------+
+
+Fisierul: microcode/map.hex

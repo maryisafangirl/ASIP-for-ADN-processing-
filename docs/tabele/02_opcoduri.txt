@@ -1,0 +1,62 @@
+Toate opcode-urile
+==================
+
++--------+--------+----------------+--------------------------------+----------+------------+
+| Opcode | Binar  | Instructiune   | Operatie                       | Flag-uri | u-rutina   |
++========+========+================+================================+==========+============+
+| 0x00   | 000000 | NOP            | -                              | nu       | 0          |
+| 0x01   | 000001 | ADD r          | AC <- AC + R                   | ZNCO     | 8          |
+| 0x02   | 000010 | SUB r          | AC <- AC - R                   | ZNCO     | 8          |
+| 0x03   | 000011 | CMP r          | AC - R, doar flag-uri          | ZNCO     | 9          |
+| 0x04   | 000100 | INC            | AC <- AC + 1                   | ZNCO     | 8          |
+| 0x05   | 000101 | DEC            | AC <- AC - 1                   | ZNCO     | 8          |
+| 0x08   | 001000 | AND r          | AC <- AC & R                   | ZN       | 8          |
+| 0x09   | 001001 | OR r           | AC <- AC | R                   | ZN       | 8          |
+| 0x0A   | 001010 | XOR r          | AC <- AC ^ R                   | ZN       | 8          |
+| 0x0B   | 001011 | NOT            | AC <- ~AC                      | ZN       | 8          |
+| 0x0C   | 001100 | TST r          | AC & R, doar flag-uri          | ZN       | 9          |
+| 0x0D   | 001101 | MOV r          | AC <- R                        | ZN       | 8          |
+| 0x10   | 010000 | LSR            | AC <- AC >> 1                  | ZNC      | 8          |
+| 0x11   | 010001 | LSL            | AC <- AC << 1                  | ZNC      | 8          |
+| 0x12   | 010010 | RSR            | AC rotit dreapta               | ZNC      | 8          |
+| 0x13   | 010011 | RSL            | AC rotit stanga                | ZNC      | 8          |
+| 0x18   | 011000 | MUL r          | AC <- (AC * R)[15:0]           | ZNCO     | 10         |
+| 0x19   | 011001 | DIV r          | AC <- AC / R                   | ZN       | 10         |
+| 0x1A   | 011010 | MOD r          | AC <- AC % R                   | ZN       | 10         |
+| 0x1E   | 011110 | LOADX r, v     | R <- MEM[v + X]                | nu       | 36         |
+| 0x1F   | 011111 | STOREX r, v    | MEM[v + X] <- R                | nu       | 39         |
+| 0x20   | 100000 | LOAD r, a      | R <- MEM[a]                    | nu       | 3          |
+| 0x21   | 100001 | ADDI imm       | AC <- AC + imm                 | ZNCO     | 15         |
+| 0x22   | 100010 | SUBI imm       | AC <- AC - imm                 | ZNCO     | 15         |
+| 0x23   | 100011 | CMPI imm       | AC - imm, doar flag-uri        | ZNCO     | 16         |
+| 0x24   | 100100 | STORE r, a     | MEM[a] <- R                    | nu       | 6          |
+| 0x25   | 100101 | BRA a          | PC <- a                        | nu       | 20         |
+| 0x26   | 100110 | BRZ a          | daca Z: PC <- a                | nu       | 21         |
+| 0x27   | 100111 | BRN a          | daca N: PC <- a                | nu       | 23         |
+| 0x28   | 101000 | ANDI imm       | AC <- AC & imm                 | ZN       | 15         |
+| 0x29   | 101001 | ORI imm        | AC <- AC | imm                 | ZN       | 15         |
+| 0x2A   | 101010 | XORI imm       | AC <- AC ^ imm                 | ZN       | 15         |
+| 0x2B   | 101011 | BRC a          | daca C: PC <- a                | nu       | 25         |
+| 0x2C   | 101100 | TSTI imm       | AC & imm, doar flag-uri        | ZN       | 16         |
+| 0x2D   | 101101 | MOVI imm       | AC <- imm                      | ZN       | 15         |
+| 0x2E   | 101110 | BRO a          | daca O: PC <- a                | nu       | 27         |
+| 0x2F   | 101111 | JMP a          | MEM[SP] <- PC, SP - 1, PC <- a | nu       | 29         |
+| 0x30   | 110000 | RET            | SP + 1, PC <- MEM[SP]          | nu       | 31         |
+| 0x31   | 110001 | HAMD r, k      | ASIP                           | ZN       | etapa ASIP |
+| 0x32   | 110010 | BMATCH r, k    | ASIP                           | ZN       | etapa ASIP |
+| 0x33   | 110011 | WIN r, k       | ASIP                           | ZN       | etapa ASIP |
+| 0x34   | 110100 | REVC r, k      | ASIP                           | ZN       | etapa ASIP |
+| 0x35   | 110101 | GCCNT r, k     | ASIP                           | ZN       | etapa ASIP |
+| 0x36   | 110110 | POPCNT r, k    | ASIP                           | ZN       | etapa ASIP |
+| 0x37   | 110111 | SWALL m, mm, g | ASIP                           | ZN       | etapa ASIP |
+| 0x38   | 111000 | MULI imm       | AC <- (AC * imm)[15:0]         | ZNCO     | 17         |
+| 0x39   | 111001 | DIVI imm       | AC <- AC / imm                 | ZN       | 17         |
+| 0x3A   | 111010 | MODI imm       | AC <- AC % imm                 | ZN       | 17         |
+| 0x3B   | 111011 | RDMAX          | ASIP                           | ZN       | etapa ASIP |
+| 0x3C   | 111100 | SETSC          | ASIP                           | -        | etapa ASIP |
+| 0x3D   | 111101 | MOVR r         | R <- AC                        | nu       | 35         |
+| 0x3F   | 111111 | HLT            | oprire                         | nu       | 14         |
++--------+--------+----------------+--------------------------------+----------+------------+
+
+Regula: opcode = 0 + cod ALU (cu registru) sau 1 + cod ALU (cu imediat), deci op ALU = IR[14:10].
+Opcode-urile care nu apar aici duc la ERR (u-rutina 13).

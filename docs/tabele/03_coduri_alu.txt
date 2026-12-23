@@ -1,0 +1,14 @@
+Codurile ALU: op = {grup[1:0], sel[2:0]}
+========================================
+
++------+------------------------+---------------------------------------------+
+| Grup | Bloc                   | Operatii (op)                               |
++======+========================+=============================================+
+| 00   | aritmetic (un sumator) | NOP 0, ADD 1, SUB 2, CMP 3, INC 4, DEC 5    |
+| 01   | logic                  | AND 8, OR 9, XOR 10, NOT 11, TST 12, MOV 13 |
+| 10   | deplasari              | LSR 16, LSL 17, RSR 18, RSL 19              |
+| 11   | lungi (16 cicluri)     | MUL 24, DIV 25, MOD 26                      |
++------+------------------------+---------------------------------------------+
+
+a = AC, b = iesirea BSel (X, Y sau imm extins)
+C la scadere = imprumut; MUL cu semn, DIV / MOD fara semn

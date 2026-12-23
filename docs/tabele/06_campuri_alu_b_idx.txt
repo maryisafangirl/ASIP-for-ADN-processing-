@@ -1,0 +1,15 @@
+Campurile ALU, B si IDX
+=======================
+
++------+-----+---------------------------+--------------------+
+| Camp | Cod | Efect                     | Semnal             |
++======+=====+===========================+====================+
+| ALU  | 0   | NOP                       | op = 0             |
+| ALU  | 1   | operatia din instructiune | op = IR[14:10]     |
+| B    | 00  | R (X sau Y, dupa r)       | BSel = 0 / 1       |
+| B    | 01  | imm extins cu semn        | BSel = 2           |
+| B    | 10  | X                         | BSel = 0           |
+| B    | 11  | Y                         | BSel = 1           |
+| IDX  | 0   | adresa = imm              | -                  |
+| IDX  | 1   | adresa = imm + X          | sumatorul de index |
++------+-----+---------------------------+--------------------+

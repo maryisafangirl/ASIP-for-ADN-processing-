@@ -1,0 +1,19 @@
+Formatul microinstructiunii (20 de biti)
+========================================
+
++--------+------+------------------------------------+
+| Biti   | Camp | Cand e valabil                     |
++========+======+====================================+
+| 19     | IDX  | doar cu CS[3] = 0 (comanda CF)     |
+| 18..15 | CS   | mereu                              |
+| 14     | ALU  | mereu                              |
+| 13..12 | B    | mereu                              |
+| 11..10 | AR   | CS[3] = 0 (CF)                     |
+| 9..7   | DR   | CS[3] = 0 (CF)                     |
+| 6..4   | DEST | CS[3] = 0 (CF)                     |
+| 3..2   | PC   | CS[3] = 0 (CF)                     |
+| 1..0   | SP   | CS[3] = 0 (CF)                     |
+| 5..0   | BA   | CS[3] = 1 (bitii 11..6 nefolositi) |
++--------+------+------------------------------------+
+
+Campul comun BA / CF = bitii 11..0. CS[3] spune cum se citeste.
