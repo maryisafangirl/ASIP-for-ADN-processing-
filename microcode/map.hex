@@ -1,0 +1,65 @@
+// ROM-ul de mapare: opcode -> adresa microrutinei (vezi docs/unitate_control.md)
+00 // opcode 00 NOP         -> FETCH
+08 // opcode 01 ADD         -> ALU
+08 // opcode 02 SUB         -> ALU
+09 // opcode 03 CMP         -> ALUF
+08 // opcode 04 INC         -> ALU
+08 // opcode 05 DEC         -> ALU
+0D // opcode 06 (nefolosit) -> ERR
+0D // opcode 07 (nefolosit) -> ERR
+08 // opcode 08 AND         -> ALU
+08 // opcode 09 OR          -> ALU
+08 // opcode 0A XOR         -> ALU
+08 // opcode 0B NOT         -> ALU
+09 // opcode 0C TST         -> ALUF
+08 // opcode 0D MOV         -> ALU
+0D // opcode 0E (nefolosit) -> ERR
+0D // opcode 0F (nefolosit) -> ERR
+08 // opcode 10 LSR         -> ALU
+08 // opcode 11 LSL         -> ALU
+08 // opcode 12 RSR         -> ALU
+08 // opcode 13 RSL         -> ALU
+0D // opcode 14 (nefolosit) -> ERR
+0D // opcode 15 (nefolosit) -> ERR
+0D // opcode 16 (nefolosit) -> ERR
+0D // opcode 17 (nefolosit) -> ERR
+0A // opcode 18 MUL         -> LUNG
+0A // opcode 19 DIV         -> LUNG
+0A // opcode 1A MOD         -> LUNG
+0D // opcode 1B (nefolosit) -> ERR
+0D // opcode 1C (nefolosit) -> ERR
+0D // opcode 1D (nefolosit) -> ERR
+24 // opcode 1E LOADX       -> LOADX
+27 // opcode 1F STOREX      -> STOREX
+03 // opcode 20 LOAD        -> LOAD
+0F // opcode 21 ADDI        -> ALUI
+0F // opcode 22 SUBI        -> ALUI
+10 // opcode 23 CMPI        -> ALUFI
+06 // opcode 24 STORE       -> STORE
+14 // opcode 25 BRA         -> BRA
+15 // opcode 26 BRZ         -> BRZ
+17 // opcode 27 BRN         -> BRN
+0F // opcode 28 ANDI        -> ALUI
+0F // opcode 29 ORI         -> ALUI
+0F // opcode 2A XORI        -> ALUI
+19 // opcode 2B BRC         -> BRC
+10 // opcode 2C TSTI        -> ALUFI
+0F // opcode 2D MOVI        -> ALUI
+1B // opcode 2E BRO         -> BRO
+1D // opcode 2F JMP         -> JMP
+1F // opcode 30 RET         -> RET
+0D // opcode 31 HAMD        -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 32 BMATCH      -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 33 WIN         -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 34 REVC        -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 35 GCCNT       -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 36 POPCNT      -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 37 SWALL       -> ERR  (ASIP, microrutina in etapa ASIP)
+11 // opcode 38 MULI        -> LUNGI
+11 // opcode 39 DIVI        -> LUNGI
+11 // opcode 3A MODI        -> LUNGI
+0D // opcode 3B RDMAX       -> ERR  (ASIP, microrutina in etapa ASIP)
+0D // opcode 3C SETSC       -> ERR  (ASIP, microrutina in etapa ASIP)
+23 // opcode 3D MOVR        -> MOVR
+0D // opcode 3E (nefolosit) -> ERR
+0E // opcode 3F HLT         -> HLT

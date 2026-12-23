@@ -1,0 +1,66 @@
+// microprogramul unitatii de control (vezi docs/unitate_control.md)
+// format: IDX[19] CS[18:15] ALU[14] B[13:12] | BA/CF[11:0]
+00400 //  0 0 0000 0 00 010000000000  FETCH:  AR := PC
+00284 //  1 0 0000 0 00 001010000100          DR := MEM[AR], PC := PC + 1
+08010 //  2 0 0001 0 00 000000010000          IR := DR, go to (opcode)
+00800 //  3 0 0000 0 00 100000000000  LOAD:   AR := IMM
+00280 //  4 0 0000 0 00 001010000000          DR := MEM[AR]
+10020 //  5 0 0010 0 00 000000100000          R := DR, go to FETCH
+00B80 //  6 0 0000 0 00 101110000000  STORE:  AR := IMM, DR := R
+10300 //  7 0 0010 0 00 001100000000          MEM[AR] := DR, go to FETCH
+14040 //  8 0 0010 1 00 000001000000  ALU:    AC := AC op R, FLAG, go to FETCH
+14050 //  9 0 0010 1 00 000001010000  ALUF:   FLAG := AC op R, go to FETCH
+5400D // 10 0 1010 1 00 000000001101  LUNG:   op(AC, R), if DIV0 then go to ERR
+4C00B // 11 0 1001 1 00 000000001011          op(AC, R), if !READY then go to 11
+14040 // 12 0 0010 1 00 000001000000          AC := AC op R, FLAG, go to FETCH
+18000 // 13 0 0011 0 00 000000000000  ERR:    go to ERR (oprire)
+18000 // 14 0 0011 0 00 000000000000  HLT:    go to HLT (oprire)
+15040 // 15 0 0010 1 01 000001000000  ALUI:   AC := AC op IMM, FLAG, go to FETCH
+15050 // 16 0 0010 1 01 000001010000  ALUFI:  FLAG := AC op IMM, go to FETCH
+5500D // 17 0 1010 1 01 000000001101  LUNGI:  op(AC, IMM), if DIV0 then go to ERR
+4D012 // 18 0 1001 1 01 000000010010          op(AC, IMM), if !READY then go to 18
+15040 // 19 0 0010 1 01 000001000000          AC := AC op IMM, FLAG, go to FETCH
+10008 // 20 0 0010 0 00 000000001000  BRA:    PC := adresa, go to FETCH
+58014 // 21 0 1011 0 00 000000010100  BRZ:    if Z then go to BRA
+10000 // 22 0 0010 0 00 000000000000          go to FETCH
+60014 // 23 0 1100 0 00 000000010100  BRN:    if N then go to BRA
+10000 // 24 0 0010 0 00 000000000000          go to FETCH
+68014 // 25 0 1101 0 00 000000010100  BRC:    if C then go to BRA
+10000 // 26 0 0010 0 00 000000000000          go to FETCH
+70014 // 27 0 1110 0 00 000000010100  BRO:    if O then go to BRA
+10000 // 28 0 0010 0 00 000000000000          go to FETCH
+00E00 // 29 0 0000 0 00 111000000000  JMP:    AR := SP, DR := PC
+1030A // 30 0 0010 0 00 001100001010          MEM[AR] := DR, SP := SP - 1, PC := adresa, go to FETCH
+00001 // 31 0 0000 0 00 000000000001  RET:    SP := SP + 1
+00C00 // 32 0 0000 0 00 110000000000          AR := SP
+00280 // 33 0 0000 0 00 001010000000          DR := MEM[AR]
+1000C // 34 0 0010 0 00 000000001100          PC := DR, go to FETCH
+10030 // 35 0 0010 0 00 000000110000  MOVR:   R := AC, go to FETCH
+80800 // 36 1 0000 0 00 100000000000  LOADX:  AR := IMM + X
+00280 // 37 0 0000 0 00 001010000000          DR := MEM[AR]
+10020 // 38 0 0010 0 00 000000100000          R := DR, go to FETCH
+80B80 // 39 1 0000 0 00 101110000000  STOREX: AR := IMM + X, DR := R
+10300 // 40 0 0010 0 00 001100000000          MEM[AR] := DR, go to FETCH
+18000 // 41 nefolosit (HALT)
+18000 // 42 nefolosit (HALT)
+18000 // 43 nefolosit (HALT)
+18000 // 44 nefolosit (HALT)
+18000 // 45 nefolosit (HALT)
+18000 // 46 nefolosit (HALT)
+18000 // 47 nefolosit (HALT)
+18000 // 48 nefolosit (HALT)
+18000 // 49 nefolosit (HALT)
+18000 // 50 nefolosit (HALT)
+18000 // 51 nefolosit (HALT)
+18000 // 52 nefolosit (HALT)
+18000 // 53 nefolosit (HALT)
+18000 // 54 nefolosit (HALT)
+18000 // 55 nefolosit (HALT)
+18000 // 56 nefolosit (HALT)
+18000 // 57 nefolosit (HALT)
+18000 // 58 nefolosit (HALT)
+18000 // 59 nefolosit (HALT)
+18000 // 60 nefolosit (HALT)
+18000 // 61 nefolosit (HALT)
+18000 // 62 nefolosit (HALT)
+18000 // 63 nefolosit (HALT)
